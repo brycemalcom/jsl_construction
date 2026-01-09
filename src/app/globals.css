@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* JSL Construction - Custom Theme */
+@theme inline {
+  /* JSL Brand Colors - Red & Black */
+  --color-jsl-red: #C41E3A;
+  --color-jsl-red-dark: #9B1B30;
+  --color-jsl-red-light: #E63950;
+  --color-jsl-black: #1A1A1A;
+  --color-jsl-charcoal: #2D2D2D;
+  --color-jsl-gray: #4A4A4A;
+  --color-jsl-gray-light: #F5F5F5;
+  --color-jsl-white: #FFFFFF;
+  
+  /* Semantic Colors */
+  --color-background: var(--color-jsl-white);
+  --color-foreground: var(--color-jsl-black);
+  --color-primary: var(--color-jsl-red);
+  --color-primary-hover: var(--color-jsl-red-dark);
+  --color-secondary: var(--color-jsl-charcoal);
+  --color-muted: var(--color-jsl-gray-light);
+  --color-accent: var(--color-jsl-red-light);
+  
+  /* Typography */
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-bebas);
+  
+  /* Spacing */
+  --section-padding: 5rem;
+  --container-max: 1280px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base Styles */
+:root {
+  --background: #ffffff;
+  --foreground: #1A1A1A;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1A1A1A;
+    --foreground: #FAFAFA;
   }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Custom Utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.gradient-red {
+  background: linear-gradient(135deg, var(--color-jsl-red) 0%, var(--color-jsl-red-dark) 100%);
+}
+
+.gradient-dark {
+  background: linear-gradient(135deg, var(--color-jsl-black) 0%, var(--color-jsl-charcoal) 100%);
+}
+
+/* Focus States for Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-jsl-red);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-jsl-red);
+  color: white;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-jsl-gray-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-jsl-gray);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-jsl-charcoal);
+}
+
+/* Animation keyframes */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+}
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out forwards;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
