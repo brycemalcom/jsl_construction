@@ -114,7 +114,7 @@ export const FINANCE = {
       "Easy application process",
       "Flexible payment terms",
     ],
-    applyUrl: "https://usbank.com/apply", // Replace with actual URL
+    applyUrl: "https://www.avvance.com/flexible-financing.html?id=ee624d34",
   },
   lend: {
     title: "Lend Home Improvements",
@@ -127,7 +127,7 @@ export const FINANCE = {
       "Soft credit pull until funding",
       "First payment 2 months after project completion",
     ],
-    applyUrl: "https://lendhomeimprovements.com/apply", // Replace with actual URL
+    applyUrl: "https://app.heylendhi.com/merchant/login/",
   },
   disclosure: "Financing options are subject to credit approval. Terms and conditions apply. JSL Construction Services is not a lender and does not make credit decisions. Please contact the respective financing partner for complete terms, conditions, and disclosures. APR, loan amounts, and terms vary based on creditworthiness and other factors.",
 };
